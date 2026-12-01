@@ -1,0 +1,122 @@
+{"time":"2026-11-11T14:31:25.268035634+01:00","level":"INFO","msg":"Console exporter configured","service":"crypto-broker-cli-go"}
+{"time":"2026-11-11T14:31:25.268151529+01:00","level":"INFO","msg":"OpenTelemetry tracer provider initialized","service":"crypto-broker-cli-go","service_version":"unknown service version","exporters":"console","sampler":"AlwaysOnSampler"}
+{"time":"2026-11-11T14:31:25.269139793+01:00","level":"INFO","msg":"Signing certificate using Default profile","service":"crypto-broker-cli-go"}
+{"time":"2026-11-11T14:31:25.286641967+01:00","level":"INFO","msg":"Sign certificate response","service":"crypto-broker-cli-go","response":{"SignedCertificate":{"Pem":"-----BEGIN CERTIFICATE-----\nMIIC6TCCAkugAwIBAgIUX7Lb1GxFywrCtAJDpa+Ks1WywhkwCgYIKoZIzj0EAwQw\nfjELMAkGA1UEBhMCREUxEDAOBgNVBAgMB0JhdmFyaWExGjAYBgNVBAoMEVRlc3Qt\nT3JnYW5pemF0aW9uMR0wGwYDVQQLDBRUZXN0LU9yZ2FuaXphdGlvbi1DQTEiMCAG\nA1UEAwwZVGVzdC1Pcmdhbml6YXRpb24tUm9vdC1DQTAeFw0yNjExMTExMjMxMjVa\nFw0yNzExMTExMzMxMjVaMIGVMQswCQYDVQQGEwJERTERMA8GA1UEChMIVGVzdCBP\ncmcxITAfBgNVBAsTGFRlc3QgQ2VydGlmaWNhdGUgU2VydmljZTEMMAoGA1UECxMD\nRGV2MSQwIgYDVQQLExtTdGFnaW5nLWNlcnRpZmljYXRlLXNlcnZpY2UxDTALBgNV\nBAcTBHRlc3QxDTALBgNVBAMTBHRlc3QwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAQe\nwzTD+EDIF0hDD3POP4bv0bYHhurEtH1Z52IttpqUGgs9fLrFDztNr9HV8667SXBD\nhWR8BUKogUEXNZXDaXQxDpWJXKb0ZmnpII2PQFvRoPlaFliMZ7jddvl39UiCNNuj\ncjBwMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDAjAfBgNVHSME\nGDAWgBQmMRwF9Fq+iPRSMmwD+vqdsZz0cjAJBgNVHRMEAjAAMB0GA1UdDgQWBBRF\n0d0EugGyfGXp5Us5nqMg5wTg/TAKBggqhkjOPQQDBAOBiwAwgYcCQSoBzVzOrwCf\ncteqy2mKkHxoYmWM3VfWQzVvnwLgPOtWO7cSRgvrefauzqCr6hnGo+JanAOkCZrf\nWVnG6mC+Ww5DAkIBArL4xtMHi7ASKFS4HclGSlD6Fn5oTBZcSuSFgwSU2RhPLZZs\nT07KQ4GqbCQEUD4KFaOCNejPzRmCb+GHC/iytJc=\n-----END CERTIFICATE-----\n"},"descriptor":{"profile":"Default","operation":"SignCertificate","algorithm":"ecdsa-with-SHA512"},"metadata":{"id":"7c88964d-fbe7-47fa-b348-7aedcf53e238","trace_context":{"trace_id":"3b95c35783c9e9c35d20d78f1a7434b1","span_id":"f2d457e7db649548","trace_flags":"01"}}}}
+{"time":"2026-11-11T14:31:25.286769677+01:00","level":"INFO","msg":"Certificate Signing took 17290 µs","service":"crypto-broker-cli-go"}
+{"time":"2026-11-11T14:31:25.286779679+01:00","level":"INFO","msg":"Closing crypto broker library connection","service":"crypto-broker-cli-go"}
+{
+	"Name": "CLI.SignCertificate",
+	"SpanContext": {
+		"TraceID": "3b95c35783c9e9c35d20d78f1a7434b1",
+		"SpanID": "f2d457e7db649548",
+		"TraceFlags": "01",
+		"TraceState": "",
+		"Remote": false
+	},
+	"Parent": {
+		"TraceID": "00000000000000000000000000000000",
+		"SpanID": "0000000000000000",
+		"TraceFlags": "00",
+		"TraceState": "",
+		"Remote": false
+	},
+	"SpanKind": 3,
+	"StartTime": "2026-11-11T14:31:25.269316964+01:00",
+	"EndTime": "2026-11-11T14:31:25.286773111+01:00",
+	"Attributes": [
+		{
+			"Key": "rpc.method",
+			"Value": {
+				"Type": "STRING",
+				"Value": "SignCertificate"
+			}
+		},
+		{
+			"Key": "crypto.profile",
+			"Value": {
+				"Type": "STRING",
+				"Value": "Default"
+			}
+		},
+		{
+			"Key": "crypto.csr_size",
+			"Value": {
+				"Type": "INT64",
+				"Value": 635
+			}
+		},
+		{
+			"Key": "crypto.ca_cert_size",
+			"Value": {
+				"Type": "INT64",
+				"Value": 3400
+			}
+		},
+		{
+			"Key": "crypto.ca_key_size",
+			"Value": {
+				"Type": "INT64",
+				"Value": 365
+			}
+		},
+		{
+			"Key": "correlation_id",
+			"Value": {
+				"Type": "STRING",
+				"Value": ""
+			}
+		},
+		{
+			"Key": "crypto.signed_cert_size",
+			"Value": {
+				"Type": "INT64",
+				"Value": 1070
+			}
+		}
+	],
+	"Events": null,
+	"Links": null,
+	"Status": {
+		"Code": "Ok",
+		"Description": ""
+	},
+	"DroppedAttributes": 0,
+	"DroppedEvents": 0,
+	"DroppedLinks": 0,
+	"ChildSpanCount": 0,
+	"Resource": [
+		{
+			"Key": "service.name",
+			"Value": {
+				"Type": "STRING",
+				"Value": "crypto-broker-cli-go"
+			}
+		},
+		{
+			"Key": "service.namespace",
+			"Value": {
+				"Type": "STRING",
+				"Value": "crypto-broker"
+			}
+		},
+		{
+			"Key": "service.version",
+			"Value": {
+				"Type": "STRING",
+				"Value": "unknown service version"
+			}
+		}
+	],
+	"InstrumentationScope": {
+		"Name": "crypto-broker-cli-go",
+		"Version": "",
+		"SchemaURL": "",
+		"Attributes": null
+	},
+	"InstrumentationLibrary": {
+		"Name": "crypto-broker-cli-go",
+		"Version": "",
+		"SchemaURL": "",
+		"Attributes": null
+	}
+}

@@ -1,0 +1,93 @@
+{"time":"2026-11-30T16:16:20.106448975+01:00","level":"INFO","msg":"Console exporter configured","service":"crypto-broker-cli-go"}
+{"time":"2026-11-30T16:16:20.106526795+01:00","level":"INFO","msg":"OpenTelemetry tracer provider initialized","service":"crypto-broker-cli-go","service_version":"unknown service version","exporters":"console","sampler":"AlwaysOnSampler"}
+{"time":"2026-11-30T16:16:20.107070712+01:00","level":"INFO","msg":"Signing data","service":"crypto-broker-cli-go"}
+{"time":"2026-11-30T16:16:20.112247356+01:00","level":"INFO","msg":"Sign data response","service":"crypto-broker-cli-go","signature":"380af378720d0aad3e35d215750784129737f77938ae95403f5b5673e82e38cd6135f1e294e3efa7c0f52245478aed166760629423694b8b3f290b20c99664fe6569351fd3486c193a88ab3b72ab5b418eed92a6455f82f60cff2a6295eb216971a0eff041b92cf7214b13bbda19e54a784a06698d372c8effbe068a49515ec185df70f8b88dc94e629f7bbccd666bf7196c3758b131735e00acd682da048b4278b6ecd5e6e4391fa99e85290414a5e086d9b457b2026b38852ee5bde76c32e6cafef319c7af5d4a0faa7ebc2045924659c08bf26e0d54dc63a551b058c2d54913b742b67891189f88b22578752414fe971bb1054b17e46b2a8b5e929d2b7ea99a008ce4926cc3f2e3a5f0e863d2d0acd989947eb9964490156ba4f2f352085d9b2aba8ed65209411215dc84eb8b15eab0e5c217496a25e94ba2b1015a81859daf4a968d74c5822807d3882b56d5a5bbbcdccfd32a5c34bc06b2578338bba4f5223f8134a0a9e5aea44c28b99704729c4f570cc19c3fd19b8f89d53199ba335d","descriptor":{"profile":"SIGN_RSA3072_SHA256","operation":"SignData","algorithm":"rsa-with-sha-256"}}
+{"time":"2026-11-30T16:16:20.112290271+01:00","level":"INFO","msg":"Closing crypto broker library connection","service":"crypto-broker-cli-go"}
+{
+	"Name": "CLI.SignData",
+	"SpanContext": {
+		"TraceID": "116f01c6d24d3211d6504cddc3fe28b4",
+		"SpanID": "9a987fb962ae196e",
+		"TraceFlags": "01",
+		"TraceState": "",
+		"Remote": false
+	},
+	"Parent": {
+		"TraceID": "00000000000000000000000000000000",
+		"SpanID": "0000000000000000",
+		"TraceFlags": "00",
+		"TraceState": "",
+		"Remote": false
+	},
+	"SpanKind": 1,
+	"StartTime": "2026-11-30T16:16:20.107267653+01:00",
+	"EndTime": "2026-11-30T16:16:20.112285574+01:00",
+	"Attributes": [
+		{
+			"Key": "rpc.method",
+			"Value": {
+				"Type": "STRING",
+				"Value": "SignData"
+			}
+		},
+		{
+			"Key": "crypto.profile",
+			"Value": {
+				"Type": "STRING",
+				"Value": "SIGN_RSA3072_SHA256"
+			}
+		},
+		{
+			"Key": "crypto.input_size",
+			"Value": {
+				"Type": "INT64",
+				"Value": 39
+			}
+		}
+	],
+	"Events": null,
+	"Links": null,
+	"Status": {
+		"Code": "Ok",
+		"Description": ""
+	},
+	"DroppedAttributes": 0,
+	"DroppedEvents": 0,
+	"DroppedLinks": 0,
+	"ChildSpanCount": 0,
+	"Resource": [
+		{
+			"Key": "service.name",
+			"Value": {
+				"Type": "STRING",
+				"Value": "crypto-broker-cli-go"
+			}
+		},
+		{
+			"Key": "service.namespace",
+			"Value": {
+				"Type": "STRING",
+				"Value": "crypto-broker"
+			}
+		},
+		{
+			"Key": "service.version",
+			"Value": {
+				"Type": "STRING",
+				"Value": "unknown service version"
+			}
+		}
+	],
+	"InstrumentationScope": {
+		"Name": "crypto-broker-cli-go",
+		"Version": "",
+		"SchemaURL": "",
+		"Attributes": null
+	},
+	"InstrumentationLibrary": {
+		"Name": "crypto-broker-cli-go",
+		"Version": "",
+		"SchemaURL": "",
+		"Attributes": null
+	}
+}

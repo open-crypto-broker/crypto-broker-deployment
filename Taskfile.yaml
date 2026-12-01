@@ -22,29 +22,10 @@ includes:
         ref: .REPOS
   test:
     taskfile: taskfiles/testing.yaml
-    vars:
-      CLIENTS:
-        ref: .CLIENTS
-      GREP_CMD:
-        ref: .GREP_CMD
 
 vars:
   # Repo names for the source repositories
   REPOS: [server, cli-go, cli-js]
-  # Map of clients for each programming language and the path to its executable
-  CLIENTS:
-    map:
-      go:
-        cmd: "./crypto-broker-cli-go/bin/go-client-cli"
-      js:
-        cmd: "./crypto-broker-cli-js/bin/js-client-cli"
-  # GNU grep support depending on OS
-  GREP_CMD:
-    sh: |
-      case "$(uname)" in
-        Darwin*) echo ggrep ;;
-        Linux*) echo grep ;;
-      esac
 
 tasks:
   ################# Root Utility Tasks ####################

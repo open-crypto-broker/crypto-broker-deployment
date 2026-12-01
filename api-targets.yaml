@@ -1,0 +1,9 @@
+# Versions of the source repositories that are tested together by the API checks.
+# A ref can be a branch or a tag.
+targets:
+  main:
+    description: "Tip of the main branches"
+    repos:
+      server: main
+      cli-go: main
+      cli-js: main

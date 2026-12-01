@@ -1,0 +1,80 @@
+{"time":"2026-11-11T14:31:25.204623336+01:00","level":"INFO","msg":"Console exporter configured","service":"crypto-broker-cli-go"}
+{"time":"2026-11-11T14:31:25.20477829+01:00","level":"INFO","msg":"OpenTelemetry tracer provider initialized","service":"crypto-broker-cli-go","service_version":"unknown service version","exporters":"console","sampler":"AlwaysOnSampler"}
+{"time":"2026-11-11T14:31:25.206136089+01:00","level":"INFO","msg":"Checking broker server health","service":"crypto-broker-cli-go"}
+{"time":"2026-11-11T14:31:25.208282882+01:00","level":"INFO","msg":"Health check response","service":"crypto-broker-cli-go","response":{"Status":"SERVING"}}
+{"time":"2026-11-11T14:31:25.208347201+01:00","level":"INFO","msg":"Health check took","service":"crypto-broker-cli-go","duration_microseconds":1747.161}
+{"time":"2026-11-11T14:31:25.208385527+01:00","level":"INFO","msg":"Closing crypto broker library connection","service":"crypto-broker-cli-go"}
+{
+	"Name": "CLI.Health",
+	"SpanContext": {
+		"TraceID": "edd3e8570f2df70492a9922ddf94c71d",
+		"SpanID": "89ebb2ed43d9f49d",
+		"TraceFlags": "01",
+		"TraceState": "",
+		"Remote": false
+	},
+	"Parent": {
+		"TraceID": "00000000000000000000000000000000",
+		"SpanID": "0000000000000000",
+		"TraceFlags": "00",
+		"TraceState": "",
+		"Remote": false
+	},
+	"SpanKind": 3,
+	"StartTime": "2026-11-11T14:31:25.206501348+01:00",
+	"EndTime": "2026-11-11T14:31:25.208371184+01:00",
+	"Attributes": [
+		{
+			"Key": "rpc.method",
+			"Value": {
+				"Type": "STRING",
+				"Value": "Health"
+			}
+		}
+	],
+	"Events": null,
+	"Links": null,
+	"Status": {
+		"Code": "Ok",
+		"Description": ""
+	},
+	"DroppedAttributes": 0,
+	"DroppedEvents": 0,
+	"DroppedLinks": 0,
+	"ChildSpanCount": 0,
+	"Resource": [
+		{
+			"Key": "service.name",
+			"Value": {
+				"Type": "STRING",
+				"Value": "crypto-broker-cli-go"
+			}
+		},
+		{
+			"Key": "service.namespace",
+			"Value": {
+				"Type": "STRING",
+				"Value": "crypto-broker"
+			}
+		},
+		{
+			"Key": "service.version",
+			"Value": {
+				"Type": "STRING",
+				"Value": "unknown service version"
+			}
+		}
+	],
+	"InstrumentationScope": {
+		"Name": "crypto-broker-cli-go",
+		"Version": "",
+		"SchemaURL": "",
+		"Attributes": null
+	},
+	"InstrumentationLibrary": {
+		"Name": "crypto-broker-cli-go",
+		"Version": "",
+		"SchemaURL": "",
+		"Attributes": null
+	}
+}

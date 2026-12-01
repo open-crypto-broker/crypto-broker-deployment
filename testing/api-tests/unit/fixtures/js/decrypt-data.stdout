@@ -1,0 +1,42 @@
+{"level":"info","message":"Executing DecryptData using 'FIPS-140-3-128bit' profile..."}
+{"plaintext":{"type":"Buffer","data":[87,101,108,99,111,109,101,32,67,114,121,112,116,111,66,114,111,107,101,114]},"metadata":{"id":"5b1c8e8a-3d6f-4f0e-8a51-7b2c9d4e6f10","traceContext":{"traceId":"14078839e1a59a2ab2c1342f9041c0f6","spanId":"4536bc158a9b1186","traceFlags":"01","traceState":"","correlationId":""}}}
+{"level":"info","message":"DecryptData took 14568 µs"}
+{
+  "resource": {
+    "attributes": {
+      "service.name": "unknown service name",
+      "service.version": "unknown service version",
+      "service.namespace": "crypto-broker",
+      "process.pid": 1970203,
+      "process.executable.name": "node",
+      "process.executable.path": "/opt/hostedtoolcache/node/24.15.0/x64/bin/node",
+      "process.command_args": [
+        "/opt/hostedtoolcache/node/24.15.0/x64/bin/node",
+        "/home/runner/work/crypto-broker-deployment/crypto-broker-deployment/crypto-broker-cli-js/bin/js-client-cli",
+        "health"
+      ],
+      "process.runtime.version": "24.15.0",
+      "process.runtime.name": "nodejs",
+      "process.runtime.description": "Node.js",
+      "process.command": "/home/runner/work/crypto-broker-deployment/crypto-broker-deployment/crypto-broker-cli-js/bin/js-client-cli",
+      "process.owner": "runner"
+    }
+  },
+  "instrumentationScope": {
+    "name": "unknown service name"
+  },
+  "traceId": "04c1002fe22aea4c0f77b5d329e27389",
+  "name": "CLI.DecryptData",
+  "id": "d3ef7bedc0c0c417",
+  "kind": 0,
+  "timestamp": 1794403885459000,
+  "duration": 14997.263,
+  "attributes": {
+    "rpc.method": "DecryptData"
+  },
+  "status": {
+    "code": 1
+  },
+  "events": [],
+  "links": []
+}

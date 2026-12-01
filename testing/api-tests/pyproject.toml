@@ -1,0 +1,25 @@
+[tool.pytest.ini_options]
+# The API checks need a built server and clients and are run with 'task test:api-tests';
+# a plain 'pytest' only runs the unit tests of the harness.
+testpaths = ["unit"]
+pythonpath = ["."]
+addopts = ["--strict-markers"]
+markers = [
+    "api(name): API of the API registry (harness/apis.py) that a check belongs to",
+]
+# Test case properties (api, client, case) are not part of the xunit2 schema
+junit_family = "xunit1"
+junit_suite_name = "api-tests"
+# Keep the CLI output of failed checks in the JUnit XML for debugging
+junit_logging = "all"
+junit_log_passing_tests = false
+
+# Linting and formatting with 'task test:api-lint' and 'task test:api-format'
+[tool.ruff]
+# Keep in sync with .python-version
+target-version = "py315"
+line-length = 120
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, isort, bugbear, pyupgrade, simplify, pytest-style, ruff-specific
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "PT", "RUF"]

@@ -1,8 +1,8 @@
 # Clients Compatibility Matrix
 
-This compatibility matrix shows which client supports which profile and which CSR when signing certificates with different CA issuers.
+Which profile signs which CSR with which CA certificate (SignCertificate), for the target 'main'. The expected outcome follows from the Subject and Issuer key constraints of the profile (testing/profiles/Profiles.yaml).
 
-Legend: ✅ - Supported by profile, ❌ - Not supported by profile
+Legend: ✅ signed, ❌ rejected by the profile, ⚠️ differs from the expected outcome, - no result (client not tested, or the check failed before its outcome, see the JUnit XML)
 
 ## Go Client
 
@@ -14,6 +14,7 @@ Legend: ✅ - Supported by profile, ❌ - Not supported by profile
 | TEST-CA-NIST-SECP256R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | TEST-CA-NIST-SECP384R1 | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ |
 | TEST-CA-NIST-SECP521R1 | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ |
+| TEST-CA-ML-DSA-65 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
 ### Profile "KSA-MODERATE-2020"
 
@@ -23,6 +24,7 @@ Legend: ✅ - Supported by profile, ❌ - Not supported by profile
 | TEST-CA-NIST-SECP256R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | TEST-CA-NIST-SECP384R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | TEST-CA-NIST-SECP521R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| TEST-CA-ML-DSA-65 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
 ### Profile "KSA-ADVANCED-2020"
 
@@ -32,6 +34,7 @@ Legend: ✅ - Supported by profile, ❌ - Not supported by profile
 | TEST-CA-NIST-SECP256R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | TEST-CA-NIST-SECP384R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | TEST-CA-NIST-SECP521R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| TEST-CA-ML-DSA-65 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
 ### Profile "FIPS-140-3-128bit"
 
@@ -41,6 +44,7 @@ Legend: ✅ - Supported by profile, ❌ - Not supported by profile
 | TEST-CA-NIST-SECP256R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | TEST-CA-NIST-SECP384R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | TEST-CA-NIST-SECP521R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| TEST-CA-ML-DSA-65 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
 ### Profile "FIPS-140-3-192bit"
 
@@ -50,6 +54,7 @@ Legend: ✅ - Supported by profile, ❌ - Not supported by profile
 | TEST-CA-NIST-SECP256R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | TEST-CA-NIST-SECP384R1 | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ | ✅ |
 | TEST-CA-NIST-SECP521R1 | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ | ✅ |
+| TEST-CA-ML-DSA-65 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
 ### Profile "FIPS-140-3-256bit"
 
@@ -59,6 +64,7 @@ Legend: ✅ - Supported by profile, ❌ - Not supported by profile
 | TEST-CA-NIST-SECP256R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | TEST-CA-NIST-SECP384R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | TEST-CA-NIST-SECP521R1 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ |
+| TEST-CA-ML-DSA-65 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
 ## Js Client
 
@@ -70,6 +76,7 @@ Legend: ✅ - Supported by profile, ❌ - Not supported by profile
 | TEST-CA-NIST-SECP256R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | TEST-CA-NIST-SECP384R1 | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ |
 | TEST-CA-NIST-SECP521R1 | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ |
+| TEST-CA-ML-DSA-65 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
 ### Profile "KSA-MODERATE-2020"
 
@@ -79,6 +86,7 @@ Legend: ✅ - Supported by profile, ❌ - Not supported by profile
 | TEST-CA-NIST-SECP256R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | TEST-CA-NIST-SECP384R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | TEST-CA-NIST-SECP521R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| TEST-CA-ML-DSA-65 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
 ### Profile "KSA-ADVANCED-2020"
 
@@ -88,6 +96,7 @@ Legend: ✅ - Supported by profile, ❌ - Not supported by profile
 | TEST-CA-NIST-SECP256R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | TEST-CA-NIST-SECP384R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | TEST-CA-NIST-SECP521R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| TEST-CA-ML-DSA-65 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
 ### Profile "FIPS-140-3-128bit"
 
@@ -97,6 +106,7 @@ Legend: ✅ - Supported by profile, ❌ - Not supported by profile
 | TEST-CA-NIST-SECP256R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | TEST-CA-NIST-SECP384R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | TEST-CA-NIST-SECP521R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| TEST-CA-ML-DSA-65 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
 ### Profile "FIPS-140-3-192bit"
 
@@ -106,6 +116,7 @@ Legend: ✅ - Supported by profile, ❌ - Not supported by profile
 | TEST-CA-NIST-SECP256R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | TEST-CA-NIST-SECP384R1 | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ | ✅ |
 | TEST-CA-NIST-SECP521R1 | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ | ✅ |
+| TEST-CA-ML-DSA-65 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
 ### Profile "FIPS-140-3-256bit"
 
@@ -115,3 +126,4 @@ Legend: ✅ - Supported by profile, ❌ - Not supported by profile
 | TEST-CA-NIST-SECP256R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | TEST-CA-NIST-SECP384R1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | TEST-CA-NIST-SECP521R1 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ |
+| TEST-CA-ML-DSA-65 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |

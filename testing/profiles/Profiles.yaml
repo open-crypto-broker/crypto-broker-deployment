@@ -37,6 +37,38 @@ Profiles:
       HashData:
         HashAlg: sha3-512
 
+  # SignData/VerifyData Test Profiles, matching the keys and reference signatures in testing/sign-verify/artifacts
+  - Name: SIGN_ECDSA_P384_SHA384
+    API:
+      SignData:
+        SigningMode: legacy
+        SignAlg: ecdsa
+        HashAlg: sha-384
+        SignatureFormat: DER
+        KeyConstraints:
+          ECDSA:
+            MinKeySize: 384
+            MaxKeySize: 384
+
+  - Name: SIGN_RSA3072_SHA256
+    API:
+      SignData:
+        SigningMode: legacy
+        SignAlg: rsa
+        HashAlg: sha-256
+        SignatureFormat: DER
+        KeyConstraints:
+          RSA:
+            MinKeySize: 3072
+            MaxKeySize: 3072
+
+  - Name: SIGN_MLDSA65
+    API:
+      SignData:
+        SigningMode: post-quantum
+        SignAlg: ml-dsa-65
+        SignatureFormat: RAW
+
   # Crypto Profiles Catalogue
   #
   # This file defines multiple cryptographic policy profiles used by the Crypto Broker Server.

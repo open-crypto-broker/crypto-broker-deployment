@@ -1,0 +1,45 @@
+name: Python
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    paths:
+      - 'testing/api-tests/**'
+      - 'taskfiles/testing.yaml'
+      - '.github/workflows/lint-python.yaml'
+
+permissions: {}
+
+jobs:
+  api-tests:
+    name: Lint and Unit Test API Harness
+    permissions:
+      contents: read # for checking out code
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Task
+        uses: go-task/setup-task@a00fbb05ce67b35648be3c78cbc9fd85354c757e # v2.2.0
+        with:
+          version: '3.x'
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          enable-cache: false
+
+      - name: Lint and check formatting
+        run: task test:api-lint
+
+      - name: Create Python environment
+        run: task test:api-setup
+
+      - name: Run unit tests
+        run: task test:api-unit

@@ -1,0 +1,122 @@
+{"time":"2026-11-11T14:31:25.220471144+01:00","level":"INFO","msg":"Console exporter configured","service":"crypto-broker-cli-go"}
+{"time":"2026-11-11T14:31:25.22063912+01:00","level":"INFO","msg":"OpenTelemetry tracer provider initialized","service":"crypto-broker-cli-go","service_version":"unknown service version","exporters":"console","sampler":"AlwaysOnSampler"}
+{"time":"2026-11-11T14:31:25.222109358+01:00","level":"INFO","msg":"Hashing input","service":"crypto-broker-cli-go","input":"Welcome CryptoBroker","profile":"KAT_SHA256"}
+{"time":"2026-11-11T14:31:25.224730993+01:00","level":"INFO","msg":"Hashed response","service":"crypto-broker-cli-go","response":{"HashValue":{"HashValueHex":"4a9f3b5a0ad21b75c5cd6ed018167ad9771ad2662756e26f0437c9c7a7cee27a"},"descriptor":{"profile":"KAT_SHA256","operation":"HashData","algorithm":"sha-256"},"metadata":{"id":"24b89154-49dc-4855-9738-5ad1938363e6","trace_context":{"trace_id":"14078839e1a59a2ab2c1342f9041c0f6","span_id":"4536bc158a9b1186","trace_flags":"01"}}}}
+{"time":"2026-11-11T14:31:25.225009828+01:00","level":"INFO","msg":"Data Hashing took 2111 µs","service":"crypto-broker-cli-go"}
+{"time":"2026-11-11T14:31:25.225031588+01:00","level":"INFO","msg":"Closing crypto broker library connection","service":"crypto-broker-cli-go"}
+{
+	"Name": "CLI.HashData",
+	"SpanContext": {
+		"TraceID": "14078839e1a59a2ab2c1342f9041c0f6",
+		"SpanID": "4536bc158a9b1186",
+		"TraceFlags": "01",
+		"TraceState": "",
+		"Remote": false
+	},
+	"Parent": {
+		"TraceID": "00000000000000000000000000000000",
+		"SpanID": "0000000000000000",
+		"TraceFlags": "00",
+		"TraceState": "",
+		"Remote": false
+	},
+	"SpanKind": 3,
+	"StartTime": "2026-11-11T14:31:25.222525979+01:00",
+	"EndTime": "2026-11-11T14:31:25.22501793+01:00",
+	"Attributes": [
+		{
+			"Key": "rpc.method",
+			"Value": {
+				"Type": "STRING",
+				"Value": "HashData"
+			}
+		},
+		{
+			"Key": "crypto.profile",
+			"Value": {
+				"Type": "STRING",
+				"Value": "KAT_SHA256"
+			}
+		},
+		{
+			"Key": "crypto.input_size",
+			"Value": {
+				"Type": "INT64",
+				"Value": 20
+			}
+		},
+		{
+			"Key": "correlation_id",
+			"Value": {
+				"Type": "STRING",
+				"Value": ""
+			}
+		},
+		{
+			"Key": "crypto.hash_algorithm",
+			"Value": {
+				"Type": "STRING",
+				"Value": "sha-256"
+			}
+		},
+		{
+			"Key": "crypto.hash_output_size",
+			"Value": {
+				"Type": "INT64",
+				"Value": 32
+			}
+		},
+		{
+			"Key": "crypto.hash_output_format",
+			"Value": {
+				"Type": "STRING",
+				"Value": "hex"
+			}
+		}
+	],
+	"Events": null,
+	"Links": null,
+	"Status": {
+		"Code": "Ok",
+		"Description": ""
+	},
+	"DroppedAttributes": 0,
+	"DroppedEvents": 0,
+	"DroppedLinks": 0,
+	"ChildSpanCount": 0,
+	"Resource": [
+		{
+			"Key": "service.name",
+			"Value": {
+				"Type": "STRING",
+				"Value": "crypto-broker-cli-go"
+			}
+		},
+		{
+			"Key": "service.namespace",
+			"Value": {
+				"Type": "STRING",
+				"Value": "crypto-broker"
+			}
+		},
+		{
+			"Key": "service.version",
+			"Value": {
+				"Type": "STRING",
+				"Value": "unknown service version"
+			}
+		}
+	],
+	"InstrumentationScope": {
+		"Name": "crypto-broker-cli-go",
+		"Version": "",
+		"SchemaURL": "",
+		"Attributes": null
+	},
+	"InstrumentationLibrary": {
+		"Name": "crypto-broker-cli-go",
+		"Version": "",
+		"SchemaURL": "",
+		"Attributes": null
+	}
+}

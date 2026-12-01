@@ -1,3 +1,7 @@
+[tool.uv]
+# Pins the uv version for local runs and the CI (setup-uv reads it via 'version-file')
+required-version = "==0.13.10"
+
 [tool.pytest.ini_options]
 # The API checks need a built server and clients and are run with 'task test:api-tests';
 # a plain 'pytest' only runs the unit tests of the harness.

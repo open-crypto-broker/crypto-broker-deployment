@@ -98,7 +98,7 @@ When deploying to a specific target, it is important to ensure that both the bui
 
 After building the binaries with the appropriate FIPS140-3 settings, the end-to-end API checks can be executed to verify the complete message flow.
 The checks start the server with the test profiles of `testing/profiles` and call every API through every client CLI, e.g. with Known-Answer-Tests.
-They are written with pytest in `testing/api-tests`; `uv` is needed to create their Python environment once:
+They are written with pytest in `testing/api-tests`; `uv` (in the version pinned in `testing/api-tests/pyproject.toml`) is needed to create their Python environment once:
 
 ```bash
 task test:api-setup

@@ -1,0 +1,15 @@
+panic: rpc error: code = InvalidArgument desc = something went wrong while hashing data: could not retrieve profile, err: there is no profile: DoesNotExist
+
+goroutine 1 [running]:
+github.com/open-crypto-broker/crypto-broker-cli-go/cmd.init.func10(0xe491ff0e600?, {0xe491feb52c0, 0x1, 0xb64587?})
+	/home/runner/work/crypto-broker-deployment/crypto-broker-deployment/crypto-broker-cli-go/cmd/hash_data.go:74 +0x2c5
+github.com/spf13/cobra.(*Command).execute(0x14165e8, {0xe491feb52a0, 0x2, 0x2})
+	/home/runner/go/pkg/mod/github.com/spf13/cobra@v1.10.2/command.go:1019 +0xb23
+github.com/spf13/cobra.(*Command).ExecuteC(0x1416b98)
+	/home/runner/go/pkg/mod/github.com/spf13/cobra@v1.10.2/command.go:1148 +0x450
+github.com/spf13/cobra.(*Command).Execute(...)
+	/home/runner/go/pkg/mod/github.com/spf13/cobra@v1.10.2/command.go:1071
+github.com/open-crypto-broker/crypto-broker-cli-go/cmd.Execute(...)
+	/home/runner/work/crypto-broker-deployment/crypto-broker-deployment/crypto-broker-cli-go/cmd/root.go:26
+main.main()
+	/home/runner/work/crypto-broker-deployment/crypto-broker-deployment/crypto-broker-cli-go/main.go:6 +0x1b

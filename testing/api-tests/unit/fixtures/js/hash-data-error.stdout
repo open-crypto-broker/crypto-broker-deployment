@@ -1,0 +1,3 @@
+{"level":"info","message":"Executing HashData using 'KAT_SHA256' profile..."}
+{"level":"info","message":"HashData took 14568 µs"}
+{"level":"error","message":"12 UNIMPLEMENTED: unknown service CryptoBroker.CryptoGrpc"}

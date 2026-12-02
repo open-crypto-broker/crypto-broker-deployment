@@ -1,0 +1,122 @@
+{"time":"2026-11-11T14:31:25.292092997+01:00","level":"INFO","msg":"Console exporter configured","service":"crypto-broker-cli-go"}
+{"time":"2026-11-11T14:31:25.292176948+01:00","level":"INFO","msg":"OpenTelemetry tracer provider initialized","service":"crypto-broker-cli-go","service_version":"unknown service version","exporters":"console","sampler":"AlwaysOnSampler"}
+{"time":"2026-11-11T14:31:25.292764167+01:00","level":"INFO","msg":"Hashing input","service":"crypto-broker-cli-go","input":"x","profile":"DoesNotExist"}
+{"time":"2026-11-11T14:31:25.293715312+01:00","level":"INFO","msg":"Closing crypto broker library connection","service":"crypto-broker-cli-go"}
+{
+	"Name": "CLI.HashData",
+	"SpanContext": {
+		"TraceID": "7c697f7627959b061054a0a1631c248d",
+		"SpanID": "4b08a18d5da87c44",
+		"TraceFlags": "01",
+		"TraceState": "",
+		"Remote": false
+	},
+	"Parent": {
+		"TraceID": "00000000000000000000000000000000",
+		"SpanID": "0000000000000000",
+		"TraceFlags": "00",
+		"TraceState": "",
+		"Remote": false
+	},
+	"SpanKind": 3,
+	"StartTime": "2026-11-11T14:31:25.29288501+01:00",
+	"EndTime": "2026-11-11T14:31:25.293710057+01:00",
+	"Attributes": [
+		{
+			"Key": "rpc.method",
+			"Value": {
+				"Type": "STRING",
+				"Value": "HashData"
+			}
+		},
+		{
+			"Key": "crypto.profile",
+			"Value": {
+				"Type": "STRING",
+				"Value": "DoesNotExist"
+			}
+		},
+		{
+			"Key": "crypto.input_size",
+			"Value": {
+				"Type": "INT64",
+				"Value": 1
+			}
+		},
+		{
+			"Key": "correlation_id",
+			"Value": {
+				"Type": "STRING",
+				"Value": ""
+			}
+		}
+	],
+	"Events": [
+		{
+			"Name": "exception",
+			"Attributes": [
+				{
+					"Key": "exception.type",
+					"Value": {
+						"Type": "STRING",
+						"Value": "*status.Error"
+					}
+				},
+				{
+					"Key": "exception.message",
+					"Value": {
+						"Type": "STRING",
+						"Value": "rpc error: code = InvalidArgument desc = something went wrong while hashing data: could not retrieve profile, err: there is no profile: DoesNotExist"
+					}
+				}
+			],
+			"DroppedAttributeCount": 0,
+			"Time": "2026-11-11T14:31:25.293708521+01:00"
+		}
+	],
+	"Links": null,
+	"Status": {
+		"Code": "Error",
+		"Description": "rpc error: code = InvalidArgument desc = something went wrong while hashing data: could not retrieve profile, err: there is no profile: DoesNotExist"
+	},
+	"DroppedAttributes": 0,
+	"DroppedEvents": 0,
+	"DroppedLinks": 0,
+	"ChildSpanCount": 0,
+	"Resource": [
+		{
+			"Key": "service.name",
+			"Value": {
+				"Type": "STRING",
+				"Value": "crypto-broker-cli-go"
+			}
+		},
+		{
+			"Key": "service.namespace",
+			"Value": {
+				"Type": "STRING",
+				"Value": "crypto-broker"
+			}
+		},
+		{
+			"Key": "service.version",
+			"Value": {
+				"Type": "STRING",
+				"Value": "unknown service version"
+			}
+		}
+	],
+	"InstrumentationScope": {
+		"Name": "crypto-broker-cli-go",
+		"Version": "",
+		"SchemaURL": "",
+		"Attributes": null
+	},
+	"InstrumentationLibrary": {
+		"Name": "crypto-broker-cli-go",
+		"Version": "",
+		"SchemaURL": "",
+		"Attributes": null
+	}
+}
+{"time":"2026-11-11T14:31:25.29419206+01:00","level":"ERROR","msg":"Failed to run hash command","service":"crypto-broker-cli-go","error":"rpc error: code = InvalidArgument desc = something went wrong while hashing data: could not retrieve profile, err: there is no profile: DoesNotExist"}

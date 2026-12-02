@@ -1,0 +1,43 @@
+{"level":"info","message":"Executing SignCertificate using 'Default' profile..."}
+{"level":"info","message":"Note: The CSR subject will be overwritten by argument."}
+{"metadata":{"id":"7c88964d-fbe7-47fa-b348-7aedcf53e238","traceContext":{"traceId":"14078839e1a59a2ab2c1342f9041c0f6","spanId":"4536bc158a9b1186","traceFlags":"01","traceState":"","correlationId":""}},"pem":"-----BEGIN CERTIFICATE-----\nMIIC6TCCAkugAwIBAgIUX7Lb1GxFywrCtAJDpa+Ks1WywhkwCgYIKoZIzj0EAwQw\nfjELMAkGA1UEBhMCREUxEDAOBgNVBAgMB0JhdmFyaWExGjAYBgNVBAoMEVRlc3Qt\nT3JnYW5pemF0aW9uMR0wGwYDVQQLDBRUZXN0LU9yZ2FuaXphdGlvbi1DQTEiMCAG\nA1UEAwwZVGVzdC1Pcmdhbml6YXRpb24tUm9vdC1DQTAeFw0yNjExMTExMjMxMjVa\nFw0yNzExMTExMzMxMjVaMIGVMQswCQYDVQQGEwJERTERMA8GA1UEChMIVGVzdCBP\ncmcxITAfBgNVBAsTGFRlc3QgQ2VydGlmaWNhdGUgU2VydmljZTEMMAoGA1UECxMD\nRGV2MSQwIgYDVQQLExtTdGFnaW5nLWNlcnRpZmljYXRlLXNlcnZpY2UxDTALBgNV\nBAcTBHRlc3QxDTALBgNVBAMTBHRlc3QwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAQe\nwzTD+EDIF0hDD3POP4bv0bYHhurEtH1Z52IttpqUGgs9fLrFDztNr9HV8667SXBD\nhWR8BUKogUEXNZXDaXQxDpWJXKb0ZmnpII2PQFvRoPlaFliMZ7jddvl39UiCNNuj\ncjBwMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDAjAfBgNVHSME\nGDAWgBQmMRwF9Fq+iPRSMmwD+vqdsZz0cjAJBgNVHRMEAjAAMB0GA1UdDgQWBBRF\n0d0EugGyfGXp5Us5nqMg5wTg/TAKBggqhkjOPQQDBAOBiwAwgYcCQSoBzVzOrwCf\ncteqy2mKkHxoYmWM3VfWQzVvnwLgPOtWO7cSRgvrefauzqCr6hnGo+JanAOkCZrf\nWVnG6mC+Ww5DAkIBArL4xtMHi7ASKFS4HclGSlD6Fn5oTBZcSuSFgwSU2RhPLZZs\nT07KQ4GqbCQEUD4KFaOCNejPzRmCb+GHC/iytJc=\n-----END CERTIFICATE-----\n","descriptor":{"profile":"Default","operation":"SignCertificate","algorithm":"ecdsa-with-SHA512"}}
+{"level":"info","message":"SignCertificate took 14568 µs"}
+{
+  "resource": {
+    "attributes": {
+      "service.name": "unknown service name",
+      "service.version": "unknown service version",
+      "service.namespace": "crypto-broker",
+      "process.pid": 1970203,
+      "process.executable.name": "node",
+      "process.executable.path": "/opt/hostedtoolcache/node/24.15.0/x64/bin/node",
+      "process.command_args": [
+        "/opt/hostedtoolcache/node/24.15.0/x64/bin/node",
+        "/home/runner/work/crypto-broker-deployment/crypto-broker-deployment/crypto-broker-cli-js/bin/js-client-cli",
+        "health"
+      ],
+      "process.runtime.version": "24.15.0",
+      "process.runtime.name": "nodejs",
+      "process.runtime.description": "Node.js",
+      "process.command": "/home/runner/work/crypto-broker-deployment/crypto-broker-deployment/crypto-broker-cli-js/bin/js-client-cli",
+      "process.owner": "runner"
+    }
+  },
+  "instrumentationScope": {
+    "name": "unknown service name"
+  },
+  "traceId": "04c1002fe22aea4c0f77b5d329e27389",
+  "name": "CLI.SignCertificate",
+  "id": "d3ef7bedc0c0c417",
+  "kind": 0,
+  "timestamp": 1794403885459000,
+  "duration": 14997.263,
+  "attributes": {
+    "rpc.method": "SignCertificate"
+  },
+  "status": {
+    "code": 1
+  },
+  "events": [],
+  "links": []
+}

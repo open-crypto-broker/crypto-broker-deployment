@@ -24,17 +24,16 @@ tasks:
   # End-to-end checks of all APIs through the client CLIs, implemented with pytest in testing/api-tests.
   # The targets in api-targets.yaml define which versions of the source repos are tested together.
   api-setup:
-    desc: "Create the Python environment of the API checks with uv and install the pinned dependencies. The Python version comes from .python-version."
+    desc: "Create the Python environment of the API checks with uv and install the locked dependencies of uv.lock. The Python version comes from .python-version."
     dir: "{{.API_TESTS_DIR}}"
     cmds:
-      - uv venv --allow-existing
-      - uv pip sync --require-hashes requirements.txt
+      - uv sync --locked
 
   api-lock:
-    desc: "Recompile requirements.txt from requirements.in for the Python version of .python-version"
+    desc: "Update uv.lock to the latest dependency versions allowed by pyproject.toml"
     dir: "{{.API_TESTS_DIR}}"
     cmds:
-      - uv pip compile --generate-hashes --python-version $(cat .python-version) --no-emit-index-url requirements.in -o requirements.txt
+      - uv lock --upgrade
 
   api-targets:
     desc: "Print the target names of api-targets.yaml as JSON"

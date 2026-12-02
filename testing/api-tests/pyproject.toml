@@ -1,4 +1,16 @@
+[project]
+name = "api-tests"
+version = "0.0.0"
+description = "End-to-end checks of the Crypto Broker APIs through the client CLIs"
+requires-python = ">=3.15"
+dependencies = [
+    "pytest",
+    "PyYAML",
+]
+
 [tool.uv]
+# Not a Python package; uv only manages the environment and the locked dependencies
+package = false
 # Pins the uv version for local runs and the CI (setup-uv reads it via 'version-file')
 required-version = "==0.13.10"
 
@@ -19,9 +31,8 @@ junit_logging = "all"
 junit_log_passing_tests = false
 
 # Linting and formatting with 'task test:api-lint' and 'task test:api-format'
+# The target Python version is taken from requires-python
 [tool.ruff]
-# Keep in sync with .python-version
-target-version = "py315"
 line-length = 120
 
 [tool.ruff.lint]

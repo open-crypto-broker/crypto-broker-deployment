@@ -148,6 +148,12 @@ def openssl() -> Callable[..., subprocess.CompletedProcess[str]]:
     return run
 
 
+@pytest.fixture(scope="session")
+def openssl_ml_dsa(openssl: Callable[..., subprocess.CompletedProcess[str]]) -> bool:
+    """Whether OpenSSL can verify ML-DSA signatures (from version 3.5 onwards)."""
+    return "ML-DSA" in openssl("list", "-signature-algorithms").stdout.upper()
+
+
 @pytest.fixture
 def record_matrix_result(
     pytestconfig: pytest.Config, record_property: Callable[[str, object], None]

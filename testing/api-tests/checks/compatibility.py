@@ -23,6 +23,7 @@ PROFILES_FILE = REPO_ROOT / PROFILES_DIR / "Profiles.yaml"
 
 # Profiles with SignCertificate in the order of the matrix
 PROFILES = (
+    "PQ-Default",
     "Default",
     "KSA-MODERATE-2020",
     "KSA-ADVANCED-2020",
@@ -33,7 +34,7 @@ PROFILES = (
 
 KEY_NAME = re.compile(r"-(?:rsa-(?P<rsa>\d+)|nist-secp(?P<ecdsa>\d+)r1|(?P<other>[a-z0-9-]+?))$")
 # Order of the algorithms in the matrix; keys of other algorithms come last
-ALGORITHMS = ("RSA", "ECDSA")
+ALGORITHMS = ("RSA", "ECDSA", "ML-DSA-44", "ML-DSA-65", "ML-DSA-87")
 
 
 @dataclass(frozen=True, order=True)
@@ -79,8 +80,12 @@ def key_constraints(profile: str) -> dict[str, dict[str, dict[str, int]]]:
 
 
 def satisfies(key: Key, constraints: dict[str, dict[str, int]]) -> bool:
-    limits = constraints.get(key.algorithm)
-    return limits is not None and limits["MinKeySize"] <= key.size <= limits["MaxKeySize"]
+    """Like the server, a missing or zero MinKeySize/MaxKeySize does not limit the size, e.g. "ML-DSA-87: {}"."""
+    if key.algorithm not in constraints:
+        return False
+    limits = constraints[key.algorithm] or {}
+    min_size, max_size = limits.get("MinKeySize", 0), limits.get("MaxKeySize", 0)
+    return (not min_size or key.size >= min_size) and (not max_size or key.size <= max_size)
 
 
 def expected_outcome(profile: str, issuer: str, csr: str) -> str:

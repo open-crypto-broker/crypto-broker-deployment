@@ -24,9 +24,18 @@ EXPECTED_SUBJECT = "/C=DE/O=Test Org/OU=Test Certificate Service/OU=Dev/OU=Stagi
             "ecdsa-with-SHA512",
             id="Default/csr-nist-secp384r1/test-CA-nist-secp521r1",
         ),
+        pytest.param(
+            "PQ-Default",
+            "csr-ml-dsa-65",
+            "test-CA-ml-dsa-87",
+            "ML-DSA-87",
+            id="PQ-Default/csr-ml-dsa-65/test-CA-ml-dsa-87",
+        ),
     ],
 )
-def test_sign_certificate(client, openssl, tmp_path, profile, csr, issuer, algorithm):
+def test_sign_certificate(client, openssl, openssl_ml_dsa, tmp_path, profile, csr, issuer, algorithm):
+    if "ml-dsa" in issuer and not openssl_ml_dsa:
+        pytest.skip("OpenSSL supports ML-DSA only from version 3.5 on and cannot verify the certificate")
     ca_cert = CA_DIR / f"cert-{issuer}.pem"
     result = client.sign_certificate(
         profile,

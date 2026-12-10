@@ -1,0 +1,42 @@
+{"level":"info","message":"Executing EncryptData using 'FIPS-140-3-128bit' profile..."}
+{"ciphertext":{"type":"Buffer","data":[182,19,221,235,177,138,216,112,166,145,133,241,177,1,86,98,227,169,160,138]},"cipherMetadata":{"nonce":{"type":"Buffer","data":[8,237,212,221,107,253,13,105,39,94,242,208]},"aad":{"type":"Buffer","data":[26,248,251,220,100,105,58,113,159,38,186,160,79,12,232,190]},"tag":{"type":"Buffer","data":[14,138,94,216,85,195,249,108,44,53,219,57,139,113,79,250]}},"metadata":{"id":"0b6b1f3e-6f2a-4f44-9d0c-2f1d1b0e7c11","traceContext":{"traceId":"14078839e1a59a2ab2c1342f9041c0f6","spanId":"4536bc158a9b1186","traceFlags":"01","traceState":"","correlationId":""}},"descriptor":{"profile":"FIPS-140-3-128bit","operation":"EncryptData","algorithm":"aes-gcm"}}
+{"level":"info","message":"EncryptData took 14568 µs"}
+{
+  "resource": {
+    "attributes": {
+      "service.name": "unknown service name",
+      "service.version": "unknown service version",
+      "service.namespace": "crypto-broker",
+      "process.pid": 1970203,
+      "process.executable.name": "node",
+      "process.executable.path": "/opt/hostedtoolcache/node/24.15.0/x64/bin/node",
+      "process.command_args": [
+        "/opt/hostedtoolcache/node/24.15.0/x64/bin/node",
+        "/home/runner/work/crypto-broker-deployment/crypto-broker-deployment/crypto-broker-cli-js/bin/js-client-cli",
+        "health"
+      ],
+      "process.runtime.version": "24.15.0",
+      "process.runtime.name": "nodejs",
+      "process.runtime.description": "Node.js",
+      "process.command": "/home/runner/work/crypto-broker-deployment/crypto-broker-deployment/crypto-broker-cli-js/bin/js-client-cli",
+      "process.owner": "runner"
+    }
+  },
+  "instrumentationScope": {
+    "name": "unknown service name"
+  },
+  "traceId": "04c1002fe22aea4c0f77b5d329e27389",
+  "name": "CLI.EncryptData",
+  "id": "d3ef7bedc0c0c417",
+  "kind": 0,
+  "timestamp": 1794403885459000,
+  "duration": 14997.263,
+  "attributes": {
+    "rpc.method": "EncryptData"
+  },
+  "status": {
+    "code": 1
+  },
+  "events": [],
+  "links": []
+}

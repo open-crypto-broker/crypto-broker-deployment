@@ -29,3 +29,8 @@ tmp/
 
 # Loki data folder
 loki-data/
+
+# Python environment and caches of the API checks
+.venv/
+__pycache__/
+.pytest_cache/

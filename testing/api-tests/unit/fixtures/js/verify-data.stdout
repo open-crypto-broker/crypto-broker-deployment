@@ -1,0 +1,49 @@
+{"level":"info","message":"Executing VerifyData using 'SIGN_RSA3072_SHA256' profile..."}
+{"valid":true,"metadata":{"id":"6e7d9dc5-f107-4db3-986d-83497e5ea3b4","traceContext":{"traceId":"aee11524021a626d600cc399ca7b2d50","spanId":"a68985b89a41d3af","traceFlags":"01","traceState":"","correlationId":"0c6185da-b06e-4fc7-8eb6-e690c7381780"}}}
+{"level":"info","message":"VerifyData took 12583 µs"}
+{
+  "resource": {
+    "attributes": {
+      "service.name": "unknown service name",
+      "service.version": "unknown service version",
+      "service.namespace": "crypto-broker",
+      "process.pid": 1372608,
+      "process.executable.name": "node",
+      "process.executable.path": "/home/user/.nvm/versions/node/v24.15.0/bin/node",
+      "process.command_args": [
+        "/home/user/.nvm/versions/node/v24.15.0/bin/node",
+        "/repo/crypto-broker-cli-js/bin/js-client-cli",
+        "verify-data",
+        "--profile=SIGN_RSA3072_SHA256",
+        "--keyFile=/repo/testing/sign-verify/artifacts/rsa-3072-pub.pem",
+        "--signature-format=der",
+        "crypto-broker sign/verify test payload\n",
+        "380af378720d0aad3e35d215750784129737f77938ae95403f5b5673e82e38cd6135f1e294e3efa7c0f52245478aed166760629423694b8b3f290b20c99664fe6569351fd3486c193a88ab3b72ab5b418eed92a6455f82f60cff2a6295eb216971a0eff041b92cf7214b13bbda19e54a784a06698d372c8effbe068a49515ec185df70f8b88dc94e629f7bbccd666bf7196c3758b131735e00acd682da048b4278b6ecd5e6e4391fa99e85290414a5e086d9b457b2026b38852ee5bde76c32e6cafef319c7af5d4a0faa7ebc2045924659c08bf26e0d54dc63a551b058c2d54913b742b67891189f88b22578752414fe971bb1054b17e46b2a8b5e929d2b7ea99a008ce4926cc3f2e3a5f0e863d2d0acd989947eb9964490156ba4f2f352085d9b2aba8ed65209411215dc84eb8b15eab0e5c217496a25e94ba2b1015a81859daf4a968d74c5822807d3882b56d5a5bbbcdccfd32a5c34bc06b2578338bba4f5223f8134a0a9e5aea44c28b99704729c4f570cc19c3fd19b8f89d53199ba335d"
+      ],
+      "process.runtime.version": "24.15.0",
+      "process.runtime.name": "nodejs",
+      "process.runtime.description": "Node.js",
+      "process.command": "/repo/crypto-broker-cli-js/bin/js-client-cli",
+      "process.owner": "user"
+    }
+  },
+  "instrumentationScope": {
+    "name": "unknown service name"
+  },
+  "traceId": "aee11524021a626d600cc399ca7b2d50",
+  "name": "CLI.VerifyData",
+  "id": "a68985b89a41d3af",
+  "kind": 0,
+  "timestamp": 1796051780493000,
+  "duration": 14063.493,
+  "attributes": {
+    "rpc.method": "VerifyData",
+    "crypto.profile": "SIGN_RSA3072_SHA256",
+    "correlation_id": "0c6185da-b06e-4fc7-8eb6-e690c7381780"
+  },
+  "status": {
+    "code": 1
+  },
+  "events": [],
+  "links": []
+}

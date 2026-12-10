@@ -1,0 +1,40 @@
+[project]
+name = "api-tests"
+version = "0.0.0"
+description = "End-to-end checks of the Crypto Broker APIs through the client CLIs"
+requires-python = ">=3.15"
+dependencies = [
+    "pytest",
+    "PyYAML",
+]
+
+[tool.uv]
+# Not a Python package; uv only manages the environment and the locked dependencies
+package = false
+# Pins the uv version for local runs and the CI (setup-uv reads it via 'version-file')
+required-version = "==0.13.10"
+
+[tool.pytest.ini_options]
+# The API checks need a built server and clients and are run with 'task test:api-tests';
+# a plain 'pytest' only runs the unit tests of the harness.
+testpaths = ["unit"]
+pythonpath = ["."]
+addopts = ["--strict-markers"]
+markers = [
+    "api(name): API of the API registry (harness/apis.py) that a check belongs to",
+]
+# Test case properties (api, client, case) are not part of the xunit2 schema
+junit_family = "xunit1"
+junit_suite_name = "api-tests"
+# Keep the CLI output of failed checks in the JUnit XML for debugging
+junit_logging = "all"
+junit_log_passing_tests = false
+
+# Linting and formatting with 'task test:api-lint' and 'task test:api-format'
+# The target Python version is taken from requires-python
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, isort, bugbear, pyupgrade, simplify, pytest-style, ruff-specific
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "PT", "RUF"]

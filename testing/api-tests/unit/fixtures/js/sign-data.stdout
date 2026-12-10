@@ -1,0 +1,48 @@
+{"level":"info","message":"Executing SignData using 'SIGN_RSA3072_SHA256' profile..."}
+{"signature":{"type":"Buffer","data":[56,10,243,120,114,13,10,173,62,53,210,21,117,7,132,18,151,55,247,121,56,174,149,64,63,91,86,115,232,46,56,205,97,53,241,226,148,227,239,167,192,245,34,69,71,138,237,22,103,96,98,148,35,105,75,139,63,41,11,32,201,150,100,254,101,105,53,31,211,72,108,25,58,136,171,59,114,171,91,65,142,237,146,166,69,95,130,246,12,255,42,98,149,235,33,105,113,160,239,240,65,185,44,247,33,75,19,187,218,25,229,74,120,74,6,105,141,55,44,142,255,190,6,138,73,81,94,193,133,223,112,248,184,141,201,78,98,159,123,188,205,102,107,247,25,108,55,88,177,49,115,94,0,172,214,130,218,4,139,66,120,182,236,213,230,228,57,31,169,158,133,41,4,20,165,224,134,217,180,87,178,2,107,56,133,46,229,189,231,108,50,230,202,254,243,25,199,175,93,74,15,170,126,188,32,69,146,70,89,192,139,242,110,13,84,220,99,165,81,176,88,194,213,73,19,183,66,182,120,145,24,159,136,178,37,120,117,36,20,254,151,27,177,5,75,23,228,107,42,139,94,146,157,43,126,169,154,0,140,228,146,108,195,242,227,165,240,232,99,210,208,172,217,137,148,126,185,150,68,144,21,107,164,242,243,82,8,93,155,42,186,142,214,82,9,65,18,21,220,132,235,139,21,234,176,229,194,23,73,106,37,233,75,162,177,1,90,129,133,157,175,74,150,141,116,197,130,40,7,211,136,43,86,213,165,187,188,220,207,211,42,92,52,188,6,178,87,131,56,187,164,245,34,63,129,52,160,169,229,174,164,76,40,185,151,4,114,156,79,87,12,193,156,63,209,155,143,137,213,49,153,186,51,93]},"descriptor":{"profile":"SIGN_RSA3072_SHA256","operation":"SignData","algorithm":"rsa-with-sha-256"},"metadata":{"id":"30eb91bf-3c94-493f-9d89-9779c069600e","traceContext":{"traceId":"96da51950559166f664fabebe4e83d0f","spanId":"f856a88aa453fa95","traceFlags":"01","traceState":"","correlationId":"778b087b-3f2e-484e-96c1-3a12b36f5aca"}}}
+{"level":"info","message":"SignData took 15823 µs"}
+{
+  "resource": {
+    "attributes": {
+      "service.name": "unknown service name",
+      "service.version": "unknown service version",
+      "service.namespace": "crypto-broker",
+      "process.pid": 1372600,
+      "process.executable.name": "node",
+      "process.executable.path": "/home/user/.nvm/versions/node/v24.15.0/bin/node",
+      "process.command_args": [
+        "/home/user/.nvm/versions/node/v24.15.0/bin/node",
+        "/repo/crypto-broker-cli-js/bin/js-client-cli",
+        "sign-data",
+        "--profile=SIGN_RSA3072_SHA256",
+        "--keyFile=/repo/testing/sign-verify/artifacts/rsa-3072-priv.pem",
+        "--signature-format=der",
+        "crypto-broker sign/verify test payload\n"
+      ],
+      "process.runtime.version": "24.15.0",
+      "process.runtime.name": "nodejs",
+      "process.runtime.description": "Node.js",
+      "process.command": "/repo/crypto-broker-cli-js/bin/js-client-cli",
+      "process.owner": "user"
+    }
+  },
+  "instrumentationScope": {
+    "name": "unknown service name"
+  },
+  "traceId": "96da51950559166f664fabebe4e83d0f",
+  "name": "CLI.SignData",
+  "id": "f856a88aa453fa95",
+  "kind": 0,
+  "timestamp": 1796051780279000,
+  "duration": 17337.485,
+  "attributes": {
+    "rpc.method": "SignData",
+    "crypto.profile": "SIGN_RSA3072_SHA256",
+    "correlation_id": "778b087b-3f2e-484e-96c1-3a12b36f5aca"
+  },
+  "status": {
+    "code": 1
+  },
+  "events": [],
+  "links": []
+}

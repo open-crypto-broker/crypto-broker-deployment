@@ -1,4 +1,4 @@
-version: '3'
+version: '3.50'
 
 vars:
   # oqs-provider image: OpenSSL 3.x + liboqs + composite ML-DSA support

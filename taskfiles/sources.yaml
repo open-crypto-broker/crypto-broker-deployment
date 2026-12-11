@@ -1,6 +1,6 @@
 # https://taskfile.dev
 
-version: '3'
+version: '3.50'
 
 vars:
   GIT_BASE_URL: https://github.com/open-crypto-broker

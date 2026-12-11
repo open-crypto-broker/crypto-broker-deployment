@@ -42,6 +42,8 @@ tasks:
       # --- Post-quantum: ML-DSA (seed-only PKCS#8 "PRIVATE KEY"; pure ML-DSA signs the TBS directly, no digest) ---
       - task: ca:create
         vars: {NAME: ml-dsa-65, KEYGEN: 'genpkey {{.NATIVE}} -algorithm ML-DSA-65', DIGEST: ''}
+      - task: ca:create
+        vars: {NAME: ml-dsa-87, KEYGEN: 'genpkey {{.NATIVE}} -algorithm ML-DSA-87', DIGEST: ''}
 
   ca:create:
     internal: true
@@ -75,13 +77,20 @@ tasks:
         vars: {NAME: nist-secp384r1, NEWKEY: 'EC -pkeyopt ec_paramgen_curve:P-384', DIGEST: -sha384}
       - task: csr:create
         vars: {NAME: nist-secp521r1, NEWKEY: 'EC -pkeyopt ec_paramgen_curve:P-521', DIGEST: -sha512}
+      # --- Post-quantum: ML-DSA (pure ML-DSA signs the CSR directly, no digest) ---
+      - task: csr:create
+        vars: {NAME: ml-dsa-44, NEWKEY: ML-DSA-44, DIGEST: ''}
+      - task: csr:create
+        vars: {NAME: ml-dsa-65, NEWKEY: ML-DSA-65, DIGEST: ''}
+      - task: csr:create
+        vars: {NAME: ml-dsa-87, NEWKEY: ML-DSA-87, DIGEST: ''}
 
   csr:create:
     internal: true
     requires:
-      vars: [NAME, NEWKEY, DIGEST]
+      vars: [NAME, NEWKEY]
     cmds:
-      - '{{.DOCKER_RUN}} openssl req -new -newkey {{.NEWKEY}} -noenc -keyout /dev/null {{.DIGEST}} -subj "{{.CSR_SUBJECT}}" -out {{.CSR_DIR}}/csr-{{.NAME}}.csr'
+      - '{{.DOCKER_RUN}} openssl req {{.NATIVE}} -new -newkey {{.NEWKEY}} -noenc -keyout /dev/null {{.DIGEST}} -subj "{{.CSR_SUBJECT}}" -out {{.CSR_DIR}}/csr-{{.NAME}}.csr'
 
   verify:
     desc: "Check all CSR signatures and CA certificates, and issue + verify a leaf certificate with every CA"

@@ -89,6 +89,46 @@ Profiles:
   #   * Validity offsets express relative durations: NotBefore = now + offset; negative value means
   #     backdating (accommodates clock skew). NotAfter = now + offset.
 
+  # PQ Default profile – post-quantum counterpart of Default; not tied to a single external standard.
+  #   Reasoning: ML-DSA-87 (FIPS 204, category 5) for data and certificate signatures; SHA3-512 and
+  #   AES-256 already provide adequate post-quantum margin. ML-DSA takes no separate HashAlg.
+  #   ML-DSA key constraints are left empty: each parameter set has a single fixed key size.
+  - Name: PQ-Default
+    API:
+      HashData:
+        HashAlg: sha3-512
+      SignData:
+        SigningMode: post-quantum
+        SignAlg: ml-dsa-87
+        SignatureFormat: RAW
+      EncryptData:
+        EncryptAlg: aes-gcm
+        KeySize: 256
+      SignCertificate:
+        SigningMode: post-quantum
+        SignAlg: ml-dsa-87
+        SKIHashAlg: sha3-256
+        Validity:
+          ValidNotBeforeOffset: -1h
+          ValidNotAfterOffset: 8760h
+        KeyConstraints:
+          Subject:
+            ML-DSA-44: {}
+            ML-DSA-65: {}
+            ML-DSA-87: {}
+            RSA:
+              MinKeySize: 4096
+              MaxKeySize: 8192
+            ECDSA:
+              MinKeySize: 384
+              MaxKeySize: 521
+          Issuer:
+            ML-DSA-87: {}
+        KeyUsage:         [digitalSignature]
+        ExtendedKeyUsage: [clientAuth]
+        BasicConstraints:
+          CA: false
+
   # Default profile kept minimal – broad demo; not tied to a single external standard.
   #   Reasoning: Showcases widest hash (sha3-512) and high-strength hash/sign combo for testing.
   - Name: Default

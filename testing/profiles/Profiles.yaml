@@ -37,6 +37,20 @@ Profiles:
       HashData:
         HashAlg: sha3-512
 
+  # SHAKE Test Profiles
+  - Name: KAT_SHAKE128
+    API:
+      HashData:
+        HashAlg: shake-128
+        MinOutputBytes: 32
+        MaxOutputBytes: 64
+
+  - Name: KAT_SHAKE256
+    API:
+      HashData:
+        HashAlg: shake-256
+        MinOutputBytes: 72
+
   # SignData/VerifyData Test Profiles, matching the keys and reference signatures in testing/sign-verify/artifacts
   - Name: SIGN_ECDSA_P384_SHA384
     API:

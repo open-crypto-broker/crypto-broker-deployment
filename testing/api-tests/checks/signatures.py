@@ -6,6 +6,8 @@ The composite (hybrid) key and signature are not used, as the native engine of
 the server does not support the hybrid signing mode.
 """
 
+import subprocess
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -19,6 +21,9 @@ ARTIFACT_DIR = REPO_ROOT / "testing" / "sign-verify" / "artifacts"
 DATA_FILE = ARTIFACT_DIR / "test.txt"
 DATA = DATA_FILE.read_text()
 
+# Runner of the 'openssl' fixture (checks/conftest.py)
+OpenSSL = Callable[..., subprocess.CompletedProcess[str]]
+
 
 @dataclass(frozen=True)
 class SigningKey:
@@ -27,7 +32,7 @@ class SigningKey:
     private_key: Path
     public_key: Path
     reference: Path  # signature of DATA created by OpenSSL, DER encoded for ECDSA
-    digest: str | None  # OpenSSL digest of a legacy signature; None for ML-DSA
+    digest: str | None  # OpenSSL digest of a legacy signature; None for ML-DSA, which signs the data itself
     ecdsa_size: int | None = None  # size of r and s in a RAW ECDSA signature
     deterministic: bool = False  # signing DATA always gives the reference signature
 
@@ -79,6 +84,34 @@ CASES = [
     (RSA_3072, "der"),
     (ML_DSA_65, "raw"),
 ]
+
+
+def openssl_sign(openssl: OpenSSL, key: SigningKey, signature_format: str, tmp_path: Path) -> bytes:
+    """Sign DATA with OpenSSL; returns the signature in the signature format."""
+    signature_file = tmp_path / "openssl.sig"
+    sign = openssl("pkeyutl", "-sign", *pkeyutl_options(key), "-inkey", key.private_key, "-out", signature_file)
+    if sign.returncode != 0:
+        raise RuntimeError(f"OpenSSL cannot sign: {sign.stderr.strip()}")
+    signature = signature_file.read_bytes()
+    if key.ecdsa_size is not None and signature_format == "raw":
+        return ecdsa_der_to_raw(signature, key.ecdsa_size)
+    return signature
+
+
+def openssl_verify(
+    openssl: OpenSSL, key: SigningKey, signature: bytes, signature_format: str, tmp_path: Path
+) -> subprocess.CompletedProcess[str]:
+    """Verify a signature of DATA in the signature format with OpenSSL."""
+    signature_file = tmp_path / "broker.sig"
+    signature_file.write_bytes(key.openssl_signature(signature, signature_format))
+    public_key = ("-pubin", "-inkey", key.public_key)
+    return openssl("pkeyutl", "-verify", *pkeyutl_options(key), *public_key, "-sigfile", signature_file)
+
+
+def pkeyutl_options(key: SigningKey) -> list[str]:
+    # One-shot signing of the data, as ML-DSA requires; RSA and ECDSA hash it with the digest first
+    digest = ["-digest", key.digest] if key.digest else []
+    return ["-rawin", *digest, "-in", str(DATA_FILE)]
 
 
 def signature_params() -> list:

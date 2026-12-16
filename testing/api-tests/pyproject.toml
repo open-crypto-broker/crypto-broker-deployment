@@ -4,6 +4,7 @@ version = "0.0.0"
 description = "End-to-end checks of the Crypto Broker APIs through the client CLIs"
 requires-python = ">=3.15"
 dependencies = [
+    "cryptography",
     "pytest",
     "PyYAML",
 ]

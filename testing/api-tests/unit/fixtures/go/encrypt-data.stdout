@@ -1,7 +1,7 @@
 {"time":"2026-11-11T14:31:25.23747001+01:00","level":"INFO","msg":"Console exporter configured","service":"crypto-broker-cli-go"}
 {"time":"2026-11-11T14:31:25.237633923+01:00","level":"INFO","msg":"OpenTelemetry tracer provider initialized","service":"crypto-broker-cli-go","service_version":"unknown service version","exporters":"console","sampler":"AlwaysOnSampler"}
 {"time":"2026-11-11T14:31:25.239176645+01:00","level":"INFO","msg":"Encrypting data","service":"crypto-broker-cli-go"}
-{"time":"2026-11-11T14:31:25.24134977+01:00","level":"INFO","msg":"Encrypt data response","service":"crypto-broker-cli-go","ciphertext":"b613ddebb18ad870a69185f1b1015662e3a9a08a","tag":"0e8a5ed855c3f96c2c35db398b714ffa","descriptor":{"profile":"FIPS-140-3-128bit","operation":"EncryptData","algorithm":"aes-gcm"}}
+{"time":"2026-11-11T14:31:25.24134977+01:00","level":"INFO","msg":"Encrypt data response","service":"crypto-broker-cli-go","ciphertext":"b613ddebb18ad870a69185f1b1015662e3a9a08a","tag":"0e8a5ed855c3f96c2c35db398b714ffa","descriptor":{"profile":"FIPS-140-3-128bit","operation":"EncryptData","algorithm":"aes-128-gcm"}}
 {"time":"2026-11-11T14:31:25.241492324+01:00","level":"INFO","msg":"Closing crypto broker library connection","service":"crypto-broker-cli-go"}
 {
 	"Name": "CLI.EncryptData",

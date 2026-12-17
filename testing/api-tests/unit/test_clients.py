@@ -76,7 +76,7 @@ class TestResults:
 
         assert result.ciphertext == "b613ddebb18ad870a69185f1b1015662e3a9a08a"
         assert result.tag == "0e8a5ed855c3f96c2c35db398b714ffa"
-        assert result.descriptor == "FIPS-140-3-128bit|EncryptData|aes-gcm"
+        assert result.descriptor == "FIPS-140-3-128bit|EncryptData|aes-128-gcm"
         assert calls == [
             [
                 "encrypt-data",

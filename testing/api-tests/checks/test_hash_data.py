@@ -1,6 +1,8 @@
-"""Checks of the HashData API: SHA-2 and SHA-3 known-answer tests."""
+"""Checks of the HashData API: SHA-2, SHA-3 and SHAKE known-answer tests."""
 
 import pytest
+
+from harness.clients import ClientError
 
 pytestmark = pytest.mark.api("hash-data")
 
@@ -47,6 +49,20 @@ KATS = [
         "76b3fb15c294a6b6d3a1609fa59ca14194e2bc9da16610fa7f1a10dad38d628e",
         id="KAT_SHA3_512",
     ),
+    pytest.param(
+        "KAT_SHAKE128",
+        "shake-128/256",
+        "ab08064041f58213df6e655f53f946db0d1a841409b397893aed90fc99834a26",
+        id="KAT_SHAKE128",
+    ),
+    pytest.param(
+        "KAT_SHAKE256",
+        "shake-256/576",
+        "41633815cfbbe0867293163f049423184e3bbc38910510925533b83b7fa2ac56"
+        "c48f32bd3455e57f513db77262b323e08962c878f33c04b2881587446103cd07"
+        "684d5d10fba0af5b",
+        id="KAT_SHAKE256",
+    ),
 ]
 
 
@@ -56,3 +72,19 @@ def test_hash_data(client, profile, algorithm, expected_hash):
 
     assert result.hash_value == expected_hash, "Hash value does not match expected KAT"
     assert result.descriptor == f"{profile}|HashData|{algorithm}", "Descriptor mismatch"
+
+
+def test_shake_output_bytes(client):
+    result = client.hash_data("KAT_SHAKE128", DATA, output_bytes=48)
+
+    assert result.hash_value == (
+        "ab08064041f58213df6e655f53f946db0d1a841409b397893aed90fc99834a2610dfc4b4346f269e2b3996cf9d45d9dd"
+    )
+    assert result.descriptor == "KAT_SHAKE128|HashData|shake-128/384"
+
+
+def test_shake_below_minimum(client):
+    with pytest.raises(ClientError, match=r"(InvalidArgument|INVALID_ARGUMENT).*output_bytes") as err:
+        client.hash_data("KAT_SHAKE256", DATA, output_bytes=71)
+
+    assert err.value.from_server

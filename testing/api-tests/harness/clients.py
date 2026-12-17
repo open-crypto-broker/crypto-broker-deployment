@@ -100,8 +100,11 @@ class CliClient:
     def health(self) -> HealthResult:
         return self._health_result(self._run("health"))
 
-    def hash_data(self, profile: str, data: str) -> HashResult:
-        return self._hash_result(self._run("hash-data", f"--profile={profile}", data))
+    def hash_data(self, profile: str, data: str, *, output_bytes: int | None = None) -> HashResult:
+        args = [f"--profile={profile}"]
+        if output_bytes is not None:
+            args.append(f"--output-bytes={output_bytes}")
+        return self._hash_result(self._run("hash-data", *args, data))
 
     def encrypt_data(self, profile: str, key: str, nonce: str, aad: str, plaintext: str) -> EncryptResult:
         objects = self._run(

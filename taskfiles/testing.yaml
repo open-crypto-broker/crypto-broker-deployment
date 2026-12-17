@@ -1,6 +1,6 @@
 # https://taskfile.dev
 
-version: '3'
+version: '3.50'
 
 vars:
   # Python test harness of the API checks, and its virtual environment relative to the harness directory

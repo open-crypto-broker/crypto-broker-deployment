@@ -1,4 +1,4 @@
-version: '3'
+version: '3.50'
 
 vars:
   # oqs-provider image: OpenSSL 3.x with built-in ML-DSA (oqsprovider is loaded by default as well)
